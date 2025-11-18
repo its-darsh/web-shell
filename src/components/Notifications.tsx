@@ -70,12 +70,10 @@ const NotificationItem: React.FC<{
                   <div
                     key={action[0]}
                     className="notification-action border-t border-primary/40 bg-background cursor-pointer w-full flex items-center justify-center text-center hover:bg-primary hover:text-background transition-colors"
-                    onClick={() =>
-                      window.fabric.bridge.notificationsInvokeAction(
-                        notification.id,
-                        action[0],
-                      )
-                    }
+                    onClick={() => {
+                      // TODO: Replace with QuickShell bridge call
+                      // window.fabric.bridge.notificationsInvokeAction()
+                    }}
                   >
                     {action[1]}
                   </div>
@@ -103,7 +101,8 @@ export const Notifications = () => {
 
   const removeNotification = (id: number) => {
     setNotificationsList((prev) => prev.filter((n) => n.id !== id));
-    window.fabric.bridge.notificationsClose(id);
+    // TODO: Replace with QuickShell bridge call
+    // window.fabric.bridge.notificationsClose(id)
   };
 
   useEffect(() => {

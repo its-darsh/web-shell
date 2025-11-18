@@ -20,13 +20,8 @@ export default function App() {
   // effect for handling pywal colors
   useEffect(() => {
     function fetchColorscheme() {
-      window.fabric.bridge
-        .getColorscheme()
-        .then((scheme: PywalColorScheme["colors"]) =>
-          Object.entries(scheme).forEach(([name, value]) => {
-            document.documentElement.style.setProperty("--" + name, value);
-          }),
-        );
+      // TODO: Replace with QuickShell bridge call
+      // window.fabric.bridge.getColorscheme()
       return;
     }
 

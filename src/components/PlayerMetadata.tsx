@@ -5,8 +5,10 @@ export const PlayerMetadata = () => {
   const [playerArtist, setPlayerArtist] = useState("Homan");
 
   const fetchMetadata = () => {
-    window.fabric.bridge.playerGetTitle().then((v) => setPlayerTitle(v));
-    window.fabric.bridge.playerGetArtist().then((v) => setPlayerArtist(v));
+    // TODO: Replace with QuickShell bridge call
+    // window.fabric.bridge.playerGetTitle()
+    // window.fabric.bridge.playerGetArtist()
+    // Using default placeholder values
     return;
   };
 

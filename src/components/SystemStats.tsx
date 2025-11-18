@@ -6,7 +6,9 @@ export function SystemStats() {
   const [stats, setStats] = useState({ ram: 0.0, cpu: 0.0 });
 
   function fetchStats() {
-    window.fabric.bridge.fetchSystemStats().then((v) => setStats(v));
+    // TODO: Replace with QuickShell bridge call
+    // window.fabric.bridge.fetchSystemStats()
+    setStats({ ram: 0.0, cpu: 0.0 });
   }
 
   useEffect(() => {

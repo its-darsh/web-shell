@@ -17,9 +17,8 @@ export const InputMaskObserver: React.FC<{ children: ReactNode }> = ({
           entry.target.getBoundingClientRect(),
         );
       }
-      window.fabric.bridge.setInputRegions(
-        Array.from(observedElements.values()),
-      );
+      // TODO: Replace with QuickShell bridge call
+      // window.fabric.bridge.setInputRegions()
     }
 
     const resizeObserver = new ResizeObserver(notifyInputMask);

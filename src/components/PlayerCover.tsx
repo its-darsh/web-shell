@@ -4,9 +4,9 @@ export const PlayerCover = () => {
   const [playerCoverUrl, setPlayerCoverUrl] = useState("");
 
   function fetchMetadata() {
-    return window.fabric.bridge
-      .playerGetMetadata()
-      .then((v) => setPlayerCoverUrl(v["mpris:artUrl"]));
+    // TODO: Replace with QuickShell bridge call
+    // window.fabric.bridge.playerGetMetadata()
+    setPlayerCoverUrl("");
   }
 
   useEffect(() => {

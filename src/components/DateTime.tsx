@@ -7,14 +7,15 @@ export function DateTime() {
   const [amPm, setAmPm] = useState("AM");
 
   function fetchTime() {
-    return window.fabric.bridge
-      .formatTimeString("%I %M %p")
-      .then((v: string) => {
-        const [h, m, ap] = v.split(" ");
-        setHours(h);
-        setMinutes(m);
-        setAmPm(ap);
-      });
+    // TODO: Replace with QuickShell bridge call
+    // window.fabric.bridge.formatTimeString("%I %M %p")
+    const now = new Date();
+    const h = now.getHours() % 12 || 12;
+    const m = now.getMinutes();
+    const ap = now.getHours() >= 12 ? "PM" : "AM";
+    setHours(h.toString().padStart(2, "0"));
+    setMinutes(m.toString().padStart(2, "0"));
+    setAmPm(ap);
   }
 
   useEffect(() => {

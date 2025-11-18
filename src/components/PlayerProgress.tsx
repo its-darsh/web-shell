@@ -5,10 +5,11 @@ export const PlayerProgress = () => {
   const [playerLength, setPlayerLength] = useState(1.0);
 
   function fetchProgress() {
-    window.fabric.bridge
-      .playerGetMetadata()
-      .then((v) => setPlayerLength(v["mpris:length"]));
-    window.fabric.bridge.playerGetPosition().then((v) => setPlayerProgress(v));
+    // TODO: Replace with QuickShell bridge call
+    // window.fabric.bridge.playerGetMetadata()
+    // window.fabric.bridge.playerGetPosition()
+    setPlayerLength(1.0);
+    setPlayerProgress(0.0);
   }
 
   useEffect(() => {

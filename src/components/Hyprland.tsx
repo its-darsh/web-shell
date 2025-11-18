@@ -6,15 +6,11 @@ export function Workspaces() {
   const [workspaces, setWorkspaces] = useState<number[]>([]);
 
   function fetchWorkspaces() {
-    window.fabric.bridge
-      .hyprlandSendCommand("j/workspaces")
-      .then((v: { id: number }[]) => {
-        setWorkspaces(v.map((ws) => ws.id).sort((a, b) => a - b));
-      });
-
-    window.fabric.bridge
-      .hyprlandSendCommand("j/activeworkspace")
-      .then((v: { id: number }) => setActiveWorkspace(v.id));
+    // TODO: Replace with QuickShell bridge call
+    // window.fabric.bridge.hyprlandSendCommand("j/workspaces")
+    // window.fabric.bridge.hyprlandSendCommand("j/activeworkspace")
+    setWorkspaces([1, 2, 3]);
+    setActiveWorkspace(1);
     return;
   }
 
@@ -45,14 +41,8 @@ export function Workspaces() {
   return (
     <div
       onWheel={(e) => {
-        if (e.deltaY > 0) {
-          return window.fabric.bridge.hyprlandSendCommand(
-            "/dispatch workspace e-1",
-          );
-        }
-        return window.fabric.bridge.hyprlandSendCommand(
-          "/dispatch workspace e+1",
-        );
+        // TODO: Replace with QuickShell bridge call
+        // window.fabric.bridge.hyprlandSendCommand()
       }}
       className="workspaces flex flex-row"
     >
@@ -62,11 +52,10 @@ export function Workspaces() {
           className={`workspace-item text-center rounded-[2px] border-solid border border-primary transition-all m-[0.1rem] w-7 cursor-pointer ${
             workspaceId === activeWorkspace ? "bg-primary text-background" : ""
           }`}
-          onClick={() =>
-            window.fabric.bridge.hyprlandSendCommand(
-              `/dispatch workspace ${workspaceId}`,
-            )
-          }
+          onClick={() => {
+            // TODO: Replace with QuickShell bridge call
+            // window.fabric.bridge.hyprlandSendCommand()
+          }}
         >
           {workspaceId}
         </div>
@@ -96,23 +85,8 @@ export const Language: React.FC<{
       setLanguage(formatter(e.language));
     }
 
-    window.fabric.bridge
-      .hyprlandSendCommand("j/devices")
-      .then(
-        (v: {
-          keyboards: Array<{ name?: string; active_keymap?: string }>;
-        }) => {
-          for (const kb of v.keyboards ?? []) {
-            if (!(kb.name && kb.active_keymap && re.test(kb.name))) continue;
-
-            setLanguage(formatter(kb.active_keymap));
-            break;
-          }
-        },
-      )
-      .catch(() => {
-        // shhh
-      });
+    // TODO: Replace with QuickShell bridge call
+    // window.fabric.bridge.hyprlandSendCommand("j/devices")
 
     window.addEventListener("hyprlandActiveLayout", onActiveLayout);
 

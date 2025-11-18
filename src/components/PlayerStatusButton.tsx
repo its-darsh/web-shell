@@ -12,9 +12,9 @@ const PlayerStatusButton = () => {
     window.addEventListener("playerPause", handlePause);
 
     // inital state
-    window.fabric.bridge
-      .playerGetStatus()
-      .then((v) => setIsChecked(v === 0 ? true : false));
+    // TODO: Replace with QuickShell bridge call
+    // window.fabric.bridge.playerGetStatus()
+    setIsChecked(false);
 
     return () => {
       window.removeEventListener("playerPlay", handlePlay);
@@ -30,7 +30,8 @@ const PlayerStatusButton = () => {
           className="absolute cursor-pointer opacity-0 w-0 h-0"
           checked={isChecked}
           onChange={() => {
-            return window.fabric.bridge.playerPlayPause();
+            // TODO: Replace with QuickShell bridge call
+            // window.fabric.bridge.playerPlayPause()
           }}
         />
         <LucidePlay className="play" size={18} />

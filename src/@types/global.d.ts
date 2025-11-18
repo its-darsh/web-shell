@@ -45,36 +45,4 @@ interface PywalColorScheme {
 interface Window {
   addEventListener(eventName: string, callback: any);
   removeEventListener(eventName: string, callback: any);
-  fabric: {
-    bridge: {
-      getColorscheme(): Promise<PywalColorScheme["colors"]>;
-      setInputRegions(
-        inputRegions: { x: number; y: number; width: number; height: number }[],
-      ): Promise<null>;
-
-      audioGetVolume(): Promise<number>;
-      audioSetVolume(volume: number): Promise<null>;
-
-      playerGetTitle(): Promise<string>;
-      playerGetArtist(): Promise<string>;
-      playerGetPosition(): Promise<number>;
-      playerGetMetadata(): Promise<any>;
-      playerGetStatus(): Promise<number>;
-      playerPlayPause(): Promise<null>;
-      playerPause(): Promise<null>;
-      playerPlay(): Promise<null>;
-      playerNext(): Promise<null>;
-      playerPrevious(): Promise<null>;
-
-      formatTimeString(formatter: string): Promise<string>;
-      fetchSystemStats(): Promise<{ ram: number; cpu: number }>;
-      hyprlandSendCommand(command: string): Promise<any>;
-
-      notificationsInvokeAction(
-        notificationId: number,
-        action: string,
-      ): Promise<null>;
-      notificationsClose(notificationId: number): Promise<null>;
-    };
-  };
 }
